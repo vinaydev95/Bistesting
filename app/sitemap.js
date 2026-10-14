@@ -1,5 +1,7 @@
+export const dynamic = 'force-static';
+
 export default function sitemap() {
-  const baseUrl = 'https://www.jsrcompliance.com'; // Replace with your actual domain
+  const baseUrl = 'https://jsrcompliance.in';
 
   // Main pages
   const routes = [

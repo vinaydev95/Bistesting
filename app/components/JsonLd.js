@@ -4,8 +4,8 @@ export default function JsonLd() {
     '@type': 'Organization',
     name: 'JSR Compliance',
     alternateName: 'JSR Compliance Consultants',
-    url: 'https://www.jsrcompliance.com',
-    logo: 'https://www.jsrcompliance.com/JSRLOGO.png',
+    url: 'https://jsrcompliance.in',
+    logo: 'https://jsrcompliance.in/JSRLOGO.png',
     email: 'jsrcompliance@gmail.com',
     telephone: '+91-9711551135',
     sameAs: [

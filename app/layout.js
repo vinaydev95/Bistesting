@@ -3,7 +3,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 
 export const metadata = {
-  metadataBase: new URL('https://www.jsrcompliance.com'), // Replace with actual domain
+  metadataBase: new URL('https://jsrcompliance.in'),
   title: {
     default: 'JSR Compliance | BIS, ISO, EPR, BEE, WPC, ISI Certification Consultants',
     template: '%s | JSR Compliance'
@@ -21,7 +21,7 @@ export const metadata = {
   openGraph: {
     title: 'JSR Compliance | Expert Certification Consultants in India',
     description: 'Get fast and reliable BIS, ISO, EPR, and BEE certification services. We help your business grow with hassle-free compliance solutions.',
-    url: 'https://www.jsrcompliance.com',
+    url: 'https://jsrcompliance.in',
     siteName: 'JSR Compliance',
     images: [
       {
@@ -55,9 +55,6 @@ export const metadata = {
     icon: '/JSRLOGO.png',
     shortcut: '/JSRLOGO.png',
     apple: '/JSRLOGO.png',
-  },
-  verification: {
-    google: 'google-site-verification-code', // User needs to replace this
   },
 };
 

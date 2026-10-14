@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, Send } from 'lucide-react';
+import { submitContact } from '../lib/submitContact';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -20,18 +21,8 @@ export default function Contact() {
     setSubmitStatus(null);
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const result = await response.json();
-
-      if (response.ok) {
-        setSubmitStatus({ type: 'success', message: result.message });
+      await submitContact(formData);
+      setSubmitStatus({ type: 'success', message: 'Thank you for contacting us! We will get back to you soon.' });
         // Reset form
         setFormData({
           name: '',
@@ -41,13 +32,10 @@ export default function Contact() {
           service: '',
           message: ''
         });
-      } else {
-        setSubmitStatus({ type: 'error', message: result.error });
-      }
     } catch (error) {
-      setSubmitStatus({ 
-        type: 'error', 
-        message: 'Network error. Please try again or contact us directly.' 
+      setSubmitStatus({
+        type: 'error',
+        message: error.message || 'Network error. Please try again or contact us directly.'
       });
     } finally {
       setIsSubmitting(false);
@@ -83,7 +71,7 @@ export default function Contact() {
             <div>
               <h2 className="text-3xl font-bold text-gray-900 mb-6">Get In Touch</h2>
               <p className="text-gray-600 mb-8">
-                Have questions about certification? Need a quote? Our team is here to help you 
+                Have questions about certification? Need a quote? Our team is here to help you
                 navigate the certification process smoothly.
               </p>
 
@@ -141,13 +129,12 @@ export default function Contact() {
             {/* Contact Form */}
             <div className="bg-gray-50 p-8 rounded-2xl">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h3>
-              
+
               {submitStatus && (
-                <div className={`p-4 rounded-lg mb-6 ${
-                  submitStatus.type === 'success' 
-                    ? 'bg-green-50 text-green-800 border border-green-200' 
-                    : 'bg-red-50 text-red-800 border border-red-200'
-                }`}>
+                <div className={`p-4 rounded-lg mb-6 ${submitStatus.type === 'success'
+                  ? 'bg-green-50 text-green-800 border border-green-200'
+                  : 'bg-red-50 text-red-800 border border-red-200'
+                  }`}>
                   {submitStatus.message}
                 </div>
               )}
@@ -242,11 +229,10 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className={`w-full py-3 px-6 rounded-lg transition-colors flex items-center justify-center font-semibold ${
-                    isSubmitting
-                      ? 'bg-gray-400 cursor-not-allowed'
-                      : 'bg-[#0891B2] hover:bg-[#0E7490]'
-                  } text-white`}
+                  className={`w-full py-3 px-6 rounded-lg transition-colors flex items-center justify-center font-semibold ${isSubmitting
+                    ? 'bg-gray-400 cursor-not-allowed'
+                    : 'bg-[#0891B2] hover:bg-[#0E7490]'
+                    } text-white`}
                 >
                   {isSubmitting ? (
                     <>
@@ -270,11 +256,42 @@ export default function Contact() {
       <section className="py-8 bg-gray-50">
         <div className="container">
           <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Our Location</h2>
-          <div className="bg-gray-200 rounded-2xl h-96 flex items-center justify-center">
-            <div className="text-center text-gray-600">
-              <MapPin size={48} className="mx-auto mb-4" />
-              <p className="text-lg">Map Integration Here</p>
-              <p className="text-sm">K-11, Sharma Colony Phase-2, Sultanpuri, New Delhi - 110086</p>
+          <div className="bg-gray-200 rounded-2xl h-96 w-full overflow-hidden shadow-lg border border-gray-200 relative">
+            <iframe
+              width="100%"
+              height="100%"
+              frameBorder="0"
+              scrolling="no"
+              marginHeight="0"
+              marginWidth="0"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=77.630%2C28.611%2C77.650%2C28.631&amp;layer=mapnik"
+              style={{ border: 0 }}
+              title="Office Location"
+              className="w-full h-full"
+            ></iframe>
+
+            {/* Custom Interactive Pin */}
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-help z-10 mt-[-20px]">
+              {/* Tooltip */}
+              <div className="absolute bottom-full mb-3 hidden group-hover:block w-64">
+                <div className="bg-white p-3 rounded-lg shadow-xl border border-gray-100 text-center relative animate-fade-in-up">
+                  <p className="text-sm font-medium text-gray-800 leading-relaxed">
+                    K-11, Kh. No.-74/20, Sharma Colony Phase-2, Budh Vihar, New Delhi - 110086
+                  </p>
+                  {/* Arrow */}
+                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 -mt-1 border-[6px] border-transparent border-t-white"></div>
+                </div>
+              </div>
+
+              {/* Pin Icon */}
+              <MapPin size={40} className="text-[#0891B2] fill-cyan-100 drop-shadow-lg transition-transform hover:scale-110 duration-200" />
+              <div className="w-2 md:w-3 h-1 bg-black/30 rounded-full blur-[2px] mt-[-2px]"></div>
+            </div>
+
+            <div className="absolute bottom-1 left-1 bg-white/90 px-2 py-1 rounded text-xs shadow pointer-events-none">
+              <span className="text-gray-500">
+                <span className="font-semibold">Loc:</span> 28.621, 77.640
+              </span>
             </div>
           </div>
         </div>

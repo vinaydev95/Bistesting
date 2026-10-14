@@ -1,3 +1,5 @@
+export const dynamic = 'force-static';
+
 export default function robots() {
   return {
     rules: {
@@ -5,6 +7,6 @@ export default function robots() {
       allow: '/',
       disallow: ['/api/', '/private/'], // Disallow API and private routes
     },
-    sitemap: 'https://www.jsrcompliance.com/sitemap.xml', // Replace with your actual domain
+    sitemap: 'https://jsrcompliance.in/sitemap.xml',
   }
 }

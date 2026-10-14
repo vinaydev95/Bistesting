@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, Send } from 'lucide-react';
+import { submitContact } from '../lib/submitContact';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -20,18 +21,8 @@ export default function Contact() {
     setSubmitStatus(null);
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const result = await response.json();
-
-      if (response.ok) {
-        setSubmitStatus({ type: 'success', message: result.message });
+      await submitContact(formData);
+      setSubmitStatus({ type: 'success', message: 'Thank you for contacting us! We will get back to you soon.' });
         // Reset form
         setFormData({
           name: '',
@@ -41,13 +32,10 @@ export default function Contact() {
           product: '',
           message: '',
         });
-      } else {
-        setSubmitStatus({ type: 'error', message: result.error });
-      }
     } catch (error) {
       setSubmitStatus({ 
         type: 'error', 
-        message: 'Network error. Please try again or contact us directly.' 
+        message: error.message || 'Network error. Please try again or contact us directly.'
       });
     } finally {
       setIsSubmitting(false);
@@ -274,7 +262,7 @@ export default function Contact() {
               </button>
               
               <p className="text-sm text-gray-500 text-center">
-                We respect your privacy and will never share your information with third parties.
+                Your enquiry is sent to our email through FormSubmit so we can respond to you.
               </p>
             </form>
           </div>

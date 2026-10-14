@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { X, Send, Phone, Mail, MapPin } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { submitContact } from '../lib/submitContact';
 
 export default function ContactModal({ isOpen, onClose }) {
   const [formData, setFormData] = useState({
@@ -36,18 +37,8 @@ export default function ContactModal({ isOpen, onClose }) {
     setSubmitStatus(null);
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const result = await response.json();
-
-      if (response.ok) {
-        setSubmitStatus({ type: 'success', message: result.message });
+      await submitContact(formData);
+      setSubmitStatus({ type: 'success', message: 'Thank you for contacting us! We will get back to you soon.' });
         setFormData({
           name: '',
           email: '',
@@ -61,13 +52,10 @@ export default function ContactModal({ isOpen, onClose }) {
           onClose();
           setSubmitStatus(null);
         }, 2000);
-      } else {
-        setSubmitStatus({ type: 'error', message: result.error });
-      }
     } catch (error) {
       setSubmitStatus({ 
         type: 'error', 
-        message: 'Network error. Please try again or contact us directly.' 
+        message: error.message || 'Network error. Please try again or contact us directly.'
       });
     } finally {
       setIsSubmitting(false);
