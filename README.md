@@ -24,6 +24,22 @@ is an ignored deployment checkout containing a copy of the current export.
 Domain DNS is managed in Hostinger under **Domains → jsrcompliance.in → DNS /
 Nameservers**. Keep existing email records when changing website records.
 
+## Add products covered by a service
+
+The Services pages load newly added products from the public GitHub file
+`content/covered-products.json` when a visitor opens a service page. The
+existing product lists remain in the page code. The editable additions appear
+in an **Additional products covered** table below the service details.
+
+After this source change is pushed to `vinaydev95/Bistesting`, the repository
+owner can install the Pages CMS GitHub app at https://app.pagescms.org and open
+the **Products Covered** form defined in `.pages.yml`. Add a product, select its
+certification service, enter its name and official source URL, then save.
+Standard/reference, effective date, and notes are optional. Turn off **Show on
+website** to hide an entry. Pages CMS saves to GitHub; the current Sites-hosted
+website reads the public file on each page load, so product edits do not need a
+new Site deployment. GitHub write access is required to save edits.
+
 ## Contact form activation
 
 All contact forms send to `jsrcompliance@gmail.com` through FormSubmit. After deployment, submit one test enquiry from the live website. FormSubmit sends an activation email to that inbox. Open the email and confirm the form; until then, it holds submissions. Check spam if the email is missing. Then submit a second test enquiry and confirm it arrives.

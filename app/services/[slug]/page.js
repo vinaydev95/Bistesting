@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import CoveredProducts from './CoveredProducts';
 
 export function generateStaticParams() {
   return [
@@ -1348,6 +1349,7 @@ export default async function ServicePage({ params }) {
             {data.details}
           </div>
         )}
+        <CoveredProducts service={slug} />
       </div>
 
         {/* Call to Action */}

@@ -1,0 +1,57 @@
+content:
+  - name: covered_products
+    label: Products Covered
+    type: file
+    path: content/covered-products.json
+    format: json
+    list: true
+    fields:
+      - name: service
+        label: Certification service
+        type: select
+        required: true
+        options:
+          values:
+            - value: bee-star-label
+              label: BEE Star Label
+            - value: bis-crs-certification
+              label: BIS CRS Certificate
+            - value: bis-isi-mark
+              label: BIS ISI Mark (FMCS)
+            - value: epr-e-waste
+              label: EPR For E-Waste
+            - value: tec-mtcte
+              label: TEC MTCTE Certification
+            - value: wpc-eta
+              label: WPC ETA Approval
+            - value: icet-arai
+              label: iCET ARAI Approvals
+            - value: nabl-testing
+              label: NABL Testing Report
+            - value: epr-plastic-waste
+              label: EPR for Plastic Waste
+      - name: name
+        label: Product name
+        type: string
+        required: true
+      - name: standard
+        label: Standard or reference number
+        type: string
+        description: Optional, for example an IS number.
+      - name: effective_date
+        label: Effective date
+        type: date
+        description: Leave blank when no date applies.
+      - name: source_url
+        label: Official source URL
+        type: string
+        required: true
+        description: Link to the official notification or product list.
+        pattern: '^https://'
+      - name: note
+        label: Notes
+        type: text
+      - name: published
+        label: Show on website
+        type: boolean
+        default: true
